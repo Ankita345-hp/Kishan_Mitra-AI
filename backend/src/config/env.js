@@ -27,6 +27,9 @@ export const env = {
   supabaseUrl: (process.env.SUPABASE_URL || '').trim(),
   supabaseServiceRoleKey: (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
   databaseUrl: (process.env.DATABASE_URL || '').trim(),
+  demoLoginEnabled: process.env.DEMO_LOGIN_ENABLED === 'true',
+  demoEmail: (process.env.DEMO_EMAIL || '').trim().toLowerCase(),
+  demoPassword: process.env.DEMO_PASSWORD || '',
   allowLocalSqliteFallback:
     process.env.ALLOW_LOCAL_SQLITE_FALLBACK === 'true' || !isProduction,
   uploadsDir: process.env.VERCEL

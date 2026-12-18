@@ -127,6 +127,7 @@
     "districtLabel": "जिला",
     "districtPlaceholder": "आपका जिला",
     "preferredLanguageLabel": "पसंदीदा भाषा",
+    "demoLogin": "डेमो खाते से लॉगिन करें",
     "signedInSuccess": "सफलतापूर्वक लॉगिन हो गया।",
     "accountCreatedSuccess": "खाता बन गया। किसानमित्र AI में आपका स्वागत है।",
     "authFailed": "लॉगिन या पंजीकरण विफल रहा। कृपया अपना विवरण जांचें।"

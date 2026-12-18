@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sprout, Loader2, AlertCircle } from 'lucide-react';
+import { Sprout, Loader2, AlertCircle, Play } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -23,11 +23,12 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const { login, signup } = useAuth();
+  const { login, signup, demoLogin } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || '/dashboard';
+  const demoLoginEnabled = import.meta.env.VITE_DEMO_LOGIN_ENABLED === 'true';
 
   useEffect(() => {
     const paramMode = searchParams.get('mode');
@@ -56,6 +57,21 @@ export default function AuthPage() {
       } else {
         setError(apiErr?.error || t('auth.authFailed'));
       }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setError('');
+    setLoading(true);
+    try {
+      await demoLogin();
+      showToast(t('auth.signedInSuccess'));
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      const apiErr = err?.response?.data;
+      setError(apiErr?.error || t('auth.authFailed'));
     } finally {
       setLoading(false);
     }
@@ -211,6 +227,17 @@ export default function AuthPage() {
             {mode === 'login' ? t('common.signIn') : t('common.createAccount')}
           </button>
         </form>
+        {mode === 'login' && demoLoginEnabled && (
+          <button
+            type="button"
+            onClick={handleDemoLogin}
+            disabled={loading}
+            className="w-full py-2.5 rounded-lg border border-emerald-800 text-emerald-900 font-semibold text-sm hover:bg-emerald-50 disabled:opacity-60 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
+            {t('auth.demoLogin')}
+          </button>
+        )}
       </div>
     </div>
   );

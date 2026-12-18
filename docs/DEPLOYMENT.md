@@ -14,6 +14,9 @@
    - `PORT=5000`
    - `ALLOW_LOCAL_SQLITE_FALLBACK=false`
    - `JWT_SECRET=<strong-64-char-random-string>`
+   - `DEMO_LOGIN_ENABLED=true` to enable the shared demo account
+   - `DEMO_EMAIL=<demo-account-email>`
+   - `DEMO_PASSWORD=<long-random-demo-password>`
    - `FRONTEND_URL=https://frontend-woad-delta-d6ezqa1zlc.vercel.app`
    - `GEMINI_API_KEY=<your-gemini-api-key>`
    - `GEMINI_MODEL=gemini-2.5-flash`
@@ -27,4 +30,5 @@
 2. Framework Preset: `Vite`.
 3. Build Command: `npm run build` (`dist` output directory).
 4. The production API defaults to `https://backend2-one-chi.vercel.app/api`. You may also set `VITE_API_BASE_URL` to that value in Vercel.
-5. `frontend/vercel.json` is preconfigured for React Router SPA rewrites.
+5. Set `VITE_DEMO_LOGIN_ENABLED=true` to show the demo login button. Demo login is shared by all visitors, so use a separate account with non-sensitive sample data.
+6. `frontend/vercel.json` is preconfigured for React Router SPA rewrites.

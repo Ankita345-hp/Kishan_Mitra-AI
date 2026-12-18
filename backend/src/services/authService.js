@@ -20,6 +20,10 @@ function signToken(user) {
 
 export const authService = {
   async signup({ fullName, email, password, state, district, preferredLanguage }) {
+    if (env.demoLoginEnabled && email.trim().toLowerCase() === env.demoEmail) {
+      throw new HttpError(409, 'This email is reserved for demo access.');
+    }
+
     const existing = await userRepo.findByEmail(email);
     if (existing) {
       throw new HttpError(409, 'An account with this email already exists.');
@@ -38,6 +42,31 @@ export const authService = {
 
     const token = signToken(user);
     return { user, profile, token };
+  },
+
+  async demoLogin() {
+    if (!env.demoLoginEnabled || !env.demoEmail || !env.demoPassword) {
+      throw new HttpError(404, 'Demo login is unavailable.');
+    }
+
+    const existing = await userRepo.findByEmail(env.demoEmail);
+    if (!existing) {
+      const passwordHash = await bcrypt.hash(env.demoPassword, 10);
+      const user = await userRepo.create({
+        fullName: 'KisanMitra Demo Farmer',
+        email: env.demoEmail,
+        passwordHash,
+      });
+      await profileRepo.upsert(user.id, {
+        state: 'Odisha',
+        district: 'Cuttack',
+        preferredLanguage: 'en',
+        primaryCrops: ['Rice', 'Tomato'],
+        farmerCategory: 'small_marginal',
+      });
+    }
+
+    return this.login({ email: env.demoEmail, password: env.demoPassword });
   },
 
   async login({ email, password }) {

@@ -59,6 +59,17 @@ export function AuthProvider({ children }) {
     return data;
   };
 
+  const demoLogin = async () => {
+    const { data } = await api.post('/auth/demo');
+    localStorage.setItem('kisanmitra_token', data.token);
+    setUser(data.user);
+    setProfile(data.profile);
+    if (data.profile?.preferred_language) {
+      await setLanguage(data.profile.preferred_language, { syncProfile: false });
+    }
+    return data;
+  };
+
   const logout = () => {
     localStorage.removeItem('kisanmitra_token');
     setUser(null);
@@ -73,7 +84,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, profile, setProfile, loading, login, signup, logout, refreshProfile }}
+      value={{ user, profile, setProfile, loading, login, signup, demoLogin, logout, refreshProfile }}
     >
       {children}
     </AuthContext.Provider>

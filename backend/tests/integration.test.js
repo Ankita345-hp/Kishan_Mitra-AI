@@ -52,6 +52,30 @@ describe('KisanMitra AI End-to-End Backend Integration', () => {
     assert.equal(body.error, 'Validation failed');
   });
 
+  it('POST /api/auth/demo provisions and authenticates the configured demo farmer', async () => {
+    const previousDemoConfig = {
+      enabled: env.demoLoginEnabled,
+      email: env.demoEmail,
+      password: env.demoPassword,
+    };
+    env.demoLoginEnabled = true;
+    env.demoEmail = `demo_${Date.now()}@odisha.test`;
+    env.demoPassword = 'demo-password-123';
+
+    try {
+      const res = await fetch(`${baseUrl}/api/auth/demo`, { method: 'POST' });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.ok(body.token);
+      assert.equal(body.user.email, env.demoEmail);
+      assert.equal(body.profile.state, 'Odisha');
+    } finally {
+      env.demoLoginEnabled = previousDemoConfig.enabled;
+      env.demoEmail = previousDemoConfig.email;
+      env.demoPassword = previousDemoConfig.password;
+    }
+  });
+
   it('GET /api/health returns database and integration status', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);

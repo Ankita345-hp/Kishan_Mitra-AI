@@ -127,6 +127,7 @@
     "districtLabel": "District",
     "districtPlaceholder": "Your district",
     "preferredLanguageLabel": "Preferred Language",
+    "demoLogin": "Try demo account",
     "signedInSuccess": "Signed in successfully.",
     "accountCreatedSuccess": "Account created. Welcome to KisanMitra AI.",
     "authFailed": "Authentication failed. Please check your credentials."

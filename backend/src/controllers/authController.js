@@ -12,6 +12,15 @@ export const authController = {
     }
   },
 
+  async demoLogin(_req, res, next) {
+    try {
+      const result = await authService.demoLogin();
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  },
+
   async login(req, res, next) {
     try {
       const parsed = loginSchema.parse(req.body);
