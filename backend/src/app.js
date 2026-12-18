@@ -36,7 +36,7 @@ export function createApp() {
   app.use(express.urlencoded({ extended: true }));
 
   app.use('/uploads', express.static(env.uploadsDir));
-  app.use('/api', apiRoutes);
+  app.use(['/api', '/'], apiRoutes);
 
   app.get('/', (_req, res) => {
     res.json({

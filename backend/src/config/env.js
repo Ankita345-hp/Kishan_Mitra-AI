@@ -13,7 +13,11 @@ export const env = {
   port: Number(process.env.PORT || 5000),
   nodeEnv: process.env.NODE_ENV || 'development',
   isProduction,
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
+  frontendUrl:
+    process.env.FRONTEND_URL ||
+    (isProduction
+      ? 'https://frontend-woad-delta-d6ezqa1zlc.vercel.app'
+      : 'http://localhost:5173'),
   jwtSecret:
     process.env.JWT_SECRET ||
     (isProduction ? '' : 'kisanmitra-dev-secret-change-in-production-min-32-chars'),
@@ -23,8 +27,11 @@ export const env = {
   supabaseUrl: (process.env.SUPABASE_URL || '').trim(),
   supabaseServiceRoleKey: (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
   databaseUrl: (process.env.DATABASE_URL || '').trim(),
-  allowLocalSqliteFallback: process.env.ALLOW_LOCAL_SQLITE_FALLBACK !== 'false',
-  uploadsDir: path.resolve(__dirname, '../../uploads'),
+  allowLocalSqliteFallback:
+    process.env.ALLOW_LOCAL_SQLITE_FALLBACK === 'true' || !isProduction,
+  uploadsDir: process.env.VERCEL
+    ? '/tmp/kisanmitra-uploads'
+    : path.resolve(__dirname, '../../uploads'),
   dataDir: path.resolve(__dirname, '../../data'),
 };
 

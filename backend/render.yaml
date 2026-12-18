@@ -16,7 +16,7 @@ services:
       - key: JWT_SECRET
         sync: false
       - key: FRONTEND_URL
-        sync: false
+        value: https://frontend-woad-delta-d6ezqa1zlc.vercel.app
       - key: GEMINI_API_KEY
         sync: false
       - key: DATABASE_URL

@@ -5,16 +5,16 @@
 2. Run the migration SQL in `supabase/migrations/001_initial_schema.sql` using the Supabase SQL Editor.
 3. Obtain your Postgres `DATABASE_URL` (Transaction or Session Pooler connection string) and optionally `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`.
 
-## 2. Backend: Render or Railway
+## 2. Backend: Vercel, Render, or Railway
 1. Connect the `kisanmitra-ai` GitHub repository and set **Root Directory** to `backend`.
-2. Build Command: `npm install`
-3. Start Command: `npm start`
+2. For Vercel, the backend includes a serverless function entry point and `vercel.json` routing. Use Node.js 22.x.
+3. For Render or Railway, use Build Command `npm install` and Start Command `npm start`.
 4. Set environment variables:
    - `NODE_ENV=production`
    - `PORT=5000`
    - `ALLOW_LOCAL_SQLITE_FALLBACK=false`
    - `JWT_SECRET=<strong-64-char-random-string>`
-   - `FRONTEND_URL=https://your-vercel-domain.vercel.app`
+   - `FRONTEND_URL=https://frontend-woad-delta-d6ezqa1zlc.vercel.app`
    - `GEMINI_API_KEY=<your-gemini-api-key>`
    - `GEMINI_MODEL=gemini-2.5-flash`
    - `DATABASE_URL=<your-supabase-postgres-connection-string>`
@@ -26,6 +26,5 @@
 1. Import the repository in [Vercel](https://vercel.com/) with **Root Directory** set to `frontend`.
 2. Framework Preset: `Vite`.
 3. Build Command: `npm run build` (`dist` output directory).
-4. Set Environment Variable:
-   - `VITE_API_BASE_URL=https://your-backend-service.onrender.com/api`
+4. The production API defaults to `https://backend2-one-chi.vercel.app/api`. You may also set `VITE_API_BASE_URL` to that value in Vercel.
 5. `frontend/vercel.json` is preconfigured for React Router SPA rewrites.

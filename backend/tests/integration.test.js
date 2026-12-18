@@ -41,6 +41,17 @@ after(async () => {
 });
 
 describe('KisanMitra AI End-to-End Backend Integration', () => {
+  it('POST /auth/signup supports requests without the /api prefix', async () => {
+    const res = await fetch(`${baseUrl}/auth/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(res.status, 400);
+    const body = await res.json();
+    assert.equal(body.error, 'Validation failed');
+  });
+
   it('GET /api/health returns database and integration status', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);
